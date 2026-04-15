@@ -1,6 +1,7 @@
 package com.cts.medichain.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 @Entity
@@ -14,7 +15,7 @@ public class Supplier {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long supplierId;
 
-    //@NotBlank(message = "Supplier name is required")
+    @NotBlank(message = "Supplier name is required")
     private String name;
 
     private String contactInfo;

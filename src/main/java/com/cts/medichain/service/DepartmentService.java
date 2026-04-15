@@ -16,8 +16,7 @@ public class DepartmentService {
         this.repository = repository;
     }
 
-    public void createDepartment(String name) {
-
+    public void createDepartment(String name, Integer headId, String contactInfo) {
         if (name == null || name.trim().isEmpty()) {
             throw new InvalidRequestException("Department name is required");
         }
@@ -28,7 +27,10 @@ public class DepartmentService {
 
         Department department = new Department();
         department.setName(name.trim());
-        department.setStatus("ACTIVE");
+        department.setStatus("ACTIVE"); 
+        
+        department.setHeadId(headId); 
+        department.setContactInfo(contactInfo); 
 
         repository.save(department);
     }

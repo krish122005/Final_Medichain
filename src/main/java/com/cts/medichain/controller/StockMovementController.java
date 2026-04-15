@@ -30,7 +30,7 @@ public class StockMovementController {
         return ResponseEntity.ok("Stock moved successfully");
     }
 
-    @PreAuthorize("hasRole('operator', 'auditor')")
+    @PreAuthorize("hasAnyRole('operator', 'auditor')")
     @GetMapping("/movements")
     public ResponseEntity<List<StockMovement>> listStockMovements() {
         return ResponseEntity.ok(stockMovementService.listMovements());

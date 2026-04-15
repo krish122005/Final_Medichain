@@ -37,37 +37,10 @@ public class ReportController {
         return reportService.getReportById(id);
     }
 
-    @PostMapping("/generate")
-    public ResponseEntity<ReportDTO> generate(@RequestParam String scope, @RequestParam String user) {
-        ReportDTO report = reportService.generateReport(scope, user);
-        return ResponseEntity.status(HttpStatus.CREATED).body(report);
-    }
-
-    @GetMapping("/{id}/download")
-    public ResponseEntity<byte[]> downloadReport(@PathVariable Long id) throws IOException {
-        byte[] content = reportService.getReportFile(id);
-        String fileName = reportService.getFileName(id);
-
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + fileName + "\"")
-                .contentType(MediaType.APPLICATION_PDF)
-                .body(content);
-    }
-
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteById(@PathVariable Long id) {
         reportService.deleteReportById(id);
         return ResponseEntity.ok("Report " + id + " deleted successfully.");
     }
 
-    @GetMapping("/{id}/open")
-    public ResponseEntity<byte[]> openReport(@PathVariable Long id) throws IOException {
-        byte[] content = reportService.getReportFile(id);
-        String fileName = reportService.getFileName(id);
-
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + fileName + "\"")
-                .contentType(MediaType.APPLICATION_PDF)
-                .body(content);
-    }
 }

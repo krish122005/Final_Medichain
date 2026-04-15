@@ -35,28 +35,4 @@ public class AuditController {
     public AuditPackageDTO getDetail(@PathVariable Long id) {
         return auditService.getPackageById(id);
     }
-
-    @GetMapping("/{id}/download")
-    public ResponseEntity<byte[]> download(@PathVariable Long id) throws java.io.IOException {
-        AuditPackageDTO dto = auditService.getPackageById(id);
-        byte[] data = auditService.getPackageFile(id);
-
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"AuditPackage_" + id + ".zip\"")
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                .body(data);
-    }
-
-    @GetMapping("/{id}/verify")
-    public String verify(@PathVariable Long id) {
-        return auditService.verifyIntegrity(id) ? "VALID: Integrity Confirmed" : "TAMPERED: Evidence Compromised";
-    }
-    @PostMapping("/export")
-    public ResponseEntity<AuditPackageDTO> exportPackage(
-            @RequestParam @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE_TIME) LocalDateTime start,
-            @RequestParam @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE_TIME) LocalDateTime end) {
-
-        AuditPackageDTO exported = auditService.exportAuditPackage(start, end);
-        return ResponseEntity.status(HttpStatus.CREATED).body(exported);
-    }
 }

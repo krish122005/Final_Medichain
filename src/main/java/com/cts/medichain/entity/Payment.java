@@ -1,6 +1,7 @@
 package com.cts.medichain.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -21,7 +22,7 @@ public class Payment {
 
     private Double amount;
 
-    //@NotBlank
+    @NotBlank
     private String method; // CREDIT_CARD, UPI, CASH
 
     @CreationTimestamp

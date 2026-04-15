@@ -34,9 +34,4 @@ public class KPIController {
     public KPIDTO getKPIById(@PathVariable Long id) {
         return kpiService.getKPIById(id); // If not found, throws RuntimeException caught by Global Handler
     }
-
-    @PutMapping("/{id}")
-    public KPIDTO updateKPI(@PathVariable Long id, @RequestBody KPIDTO kpiDTO) {
-        return kpiService.updateKPIMetric(id, kpiDTO);
-    }
 }

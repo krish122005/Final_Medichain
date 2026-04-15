@@ -32,7 +32,7 @@ public class InventoryController {
         );
     }
 
-    @PreAuthorize("hasRole('Admin', 'head', 'operator')")
+    @PreAuthorize("hasAnyRole('Admin', 'head', 'operator')")
     @GetMapping("/list")
     public ResponseEntity<List<InventoryItem>> listInventory(
             @RequestParam Long warehouseId) {

@@ -20,7 +20,7 @@ public class DepartmentController {
     @PreAuthorize("hasRole('Admin')")
     @PostMapping
     public String createDepartment(@RequestBody Department department) {
-        service.createDepartment(department.getName());
+        service.createDepartment(department.getName(), department.getHeadId(), department.getContactInfo());
         return "Department created successfully";
     }
 

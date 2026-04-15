@@ -1,6 +1,8 @@
 package com.cts.medichain.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -22,13 +24,13 @@ public class Invoice {
 
     private Long departmentId;
 
-    //@Min(value = 1, message = "Amount must be greater than zero")
+    @Min(value = 1, message = "Amount must be greater than zero")
     private Double amount;
 
     @CreationTimestamp
     private LocalDateTime issuedAt;
 
-   // @NotBlank
+   @NotBlank
     private String status; // UNPAID, PAID
 
     private String fileUri;

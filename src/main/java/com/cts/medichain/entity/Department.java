@@ -23,7 +23,6 @@ public class Department {
     @Column(name = "department_name", nullable = false)
     private String name;
 
-    // ✅ NEW COLUMNS (added, but not mandatory to use immediately)
 
     @Column(name = "head_id")
     private Integer headId;

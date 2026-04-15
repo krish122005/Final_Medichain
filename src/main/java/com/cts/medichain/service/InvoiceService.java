@@ -22,7 +22,10 @@ public class InvoiceService {
             throw new InvalidRequestException("Invoice amount must be > 0");
         }
 
-        invoice.setStatus("UNPAID");
+        if (invoice.getStatus() == null || invoice.getStatus().trim().isEmpty()) {
+            invoice.setStatus("UNPAID");
+        }
+
         return invoiceRepo.save(invoice);
     }
 
